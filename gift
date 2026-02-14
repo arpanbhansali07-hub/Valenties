@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Registry | Authentication Portal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root { --parchment: #fdf5e6; --gold: #b89c5e; --navy: #1a2a3a; }
+        body { background-color: #eaddca; font-family: 'Times New Roman', serif; display: flex; justify-content: center; padding: 20px; color: #333; }
+        
+        .container { background-color: var(--parchment); max-width: 700px; width: 100%; border: 2px solid var(--gold); box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 30px; border-radius: 4px; }
+        
+        .header { text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 20px; margin-bottom: 20px; }
+        .status-badge { background: #2d6a4f; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }
+        
+        /* The Loading Bar */
+        #loading-zone { display: none; margin: 20px 0; text-align: center; }
+        .progress-container { width: 100%; background: #ddd; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 10px; }
+        .progress-bar { width: 0%; height: 100%; background: var(--gold); transition: width 0.2s; }
+        #status-text { font-size: 0.9em; font-style: italic; color: var(--gold); }
+
+        .download-btn { background: var(--navy); color: white; border: none; padding: 15px 30px; font-size: 16px; cursor: pointer; width: 100%; border-radius: 4px; font-family: 'Georgia', serif; transition: 0.3s; }
+        .download-btn:hover { background: #000; }
+
+        .cert-preview { width: 100%; margin-top: 20px; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .footer { text-align: center; font-size: 0.8em; margin-top: 30px; color: #777; border-top: 1px solid #ddd; padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="status-badge">SYSTEM STATUS: SECURE</span>
+        <h1 style="margin: 15px 0 5px 0;">Official Aesthetics Registry</h1>
+        <p style="font-size: 0.9em; color: #666;">Record ID: IFA-2026-PURNIMA-R</p>
+    </div>
+
+    <div id="main-content">
+        <button class="download-btn" onclick="startSecureDownload()">
+            Download Certified Analysis (Secure PDF)
+        </button>
+    </div>
+
+    <div id="loading-zone">
+        <div id="status-text">Initializing Security Protocols...</div>
+        <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
+    </div>
+
+    <img src="https://i.ibb.co/mZtcSz6/image-14a128.png" class="cert-preview">
+    <img src="https://i.ibb.co/hxKWt1ZW/image-14a162.png" class="cert-preview">
+
+    <div class="footer">
+        © 2026 Institute of Geometric Harmony. All rights reserved. <br>
+        <b>Encryption Notice:</b> Document is password protected.
+    </div>
+</div>
+
+<script>
+async function startSecureDownload() {
+    const btn = document.querySelector('.download-btn');
+    const loader = document.getElementById('loading-zone');
+    const bar = document.getElementById('myBar');
+    const status = document.getElementById('status-text');
+
+    btn.style.display = 'none';
+    loader.style.display = 'block';
+
+    // Realism steps
+    const steps = [
+        { p: 20, t: "Connecting to secure database..." },
+        { p: 40, t: "Verifying credentials for Arpan Bhansali..." },
+        { p: 70, t: "Applying AES-256 bit encryption..." },
+        { p: 90, t: "Generating secure PDF container..." },
+        { p: 100, t: "Transmission Complete. Starting Download." }
+    ];
+
+    for (let step of steps) {
+        await new Promise(r => setTimeout(r, 1200));
+        bar.style.width = step.p + "%";
+        status.innerText = step.t;
+    }
+
+    generatePDF();
+}
+
+function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    
+    // PASSWORD SET HERE
+    const password = "280923"; 
+
+    // Certificate 1
+    doc.addImage("https://i.ibb.co/mZtcSz6/image-14a128.png", 'PNG', 0, 0, 210, 297);
+    doc.addPage();
+    // Certificate 2
+    doc.addImage("https://i.ibb.co/hxKWt1ZW/image-14a162.png", 'PNG', 0, 0, 210, 297);
+
+    // This triggers the browser download with password
+    doc.save("Aesthetics_Record_Purnima_Raghav.pdf", { userPassword: password });
+    
+    setTimeout(() => {
+        alert("The secure record has been downloaded. Hint: The password is your name + the current year.");
+        location.reload();
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
